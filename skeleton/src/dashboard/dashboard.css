@@ -1,0 +1,36 @@
+/* Logical properties only, so Arabic/RTL mirrors automatically. Mobile first. */
+.hk-root {
+  min-block-size: 100vh;
+  background: var(--hk-bg);
+  color: var(--hk-fg);
+  font-family: var(--hk-font-family);
+  padding-block: var(--hk-space-3);
+  padding-inline: var(--hk-space-3);
+}
+.hk-main { position: relative; z-index: 1; }
+.hk-title { color: var(--hk-accent); margin-block: 0 var(--hk-space-3); }
+.hk-guide { color: var(--hk-accent); }
+.hk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--hk-space-3);
+  grid-template-columns: 1fr;
+}
+.hk-item {
+  display: grid;
+  gap: var(--hk-space-1);
+  padding: var(--hk-space-3);
+  border: 1px solid currentColor;
+  border-inline-start-width: 6px;
+}
+.hk-item[data-severity="calm"] { border-color: var(--hk-severity-calm); }
+.hk-item[data-severity="uneasy"] { border-color: var(--hk-severity-uneasy); }
+.hk-item[data-severity="restless"] { border-color: var(--hk-severity-restless); }
+.hk-item[data-severity="angry"] { border-color: var(--hk-severity-angry); }
+.hk-item[data-severity="wrathful"] { border-color: var(--hk-severity-wrathful); }
+.hk-severity { text-transform: uppercase; letter-spacing: 0.1em; }
+@media (min-width: 600px) {
+  .hk-list { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+}

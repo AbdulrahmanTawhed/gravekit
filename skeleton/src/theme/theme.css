@@ -1,0 +1,62 @@
+/* Directional styling uses CSS logical properties only. */
+.hk-fog,
+.hk-flicker,
+.hk-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hk-fog {
+  background: radial-gradient(ellipse at 30% 80%, rgb(180 255 200 / 0.12), transparent 60%),
+    radial-gradient(ellipse at 70% 90%, rgb(180 255 200 / 0.1), transparent 55%);
+}
+.hk-fog--animated {
+  animation: hk-fog-drift 20s ease-in-out infinite alternate;
+}
+.hk-fog--static {
+  animation: none;
+}
+
+.hk-flicker {
+  background: rgb(125 255 155 / 0.04);
+}
+.hk-flicker--animated {
+  animation: hk-flicker 4s steps(2, end) infinite;
+}
+.hk-flicker--static {
+  animation: none;
+  opacity: 0.5;
+}
+
+.hk-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0,
+    rgb(0 0 0 / 0) 2px,
+    rgb(0 0 0 / 0.18) 3px
+  );
+}
+.hk-scanlines--animated {
+  animation: hk-scan 8s linear infinite;
+}
+.hk-scanlines--static {
+  animation: none;
+}
+
+@keyframes hk-fog-drift {
+  from { transform: translateX(-3%); opacity: 0.7; }
+  to { transform: translateX(3%); opacity: 1; }
+}
+@keyframes hk-flicker {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+}
+@keyframes hk-scan {
+  from { background-position-y: 0; }
+  to { background-position-y: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-fog, .hk-flicker, .hk-scanlines { animation: none !important; }
+}

@@ -1,0 +1,24 @@
+{
+  "locales": {
+    "en": {
+      "calm": ["All is quiet. Suspiciously quiet.", "The spirits are napping. Tiptoe."],
+      "uneasy": ["Something stirs in the walls.", "I felt a chill. Or maybe it was the draft."],
+      "restless": ["The ghosts are pacing. Keep your voice down.", "Floorboards creak where nobody walks."],
+      "angry": ["The spirits are furious! Do not provoke them.", "Doors are slamming. I did not do it."],
+      "wrathful": ["RUN. Or at least close the windows.", "The dead have opinions and they are loud."]
+    ,
+      "empty": ["Nothing here but dust and me. Even the ghosts took the day off.", "The data has vanished. I blame poltergeists."],
+      "error": ["Oops, the connection got spooked. Try again?", "The data ghosted us. Rude. Let us retry."]
+    },
+    "ar": {
+      "calm": ["كل شيء هادئ. هادئ بشكل مريب.", "الأرواح نائمة. امشِ على أطراف أصابعك."],
+      "uneasy": ["شيء ما يتحرك داخل الجدران.", "شعرت ببرودة. ربما هو تيار الهواء."],
+      "restless": ["الأشباح تتجول بقلق. اخفض صوتك.", "الألواح تصدر صريرًا حيث لا أحد يمشي."],
+      "angry": ["الأرواح غاضبة! لا تستفزها.", "الأبواب تُصفق. لست أنا من فعل ذلك."],
+      "wrathful": ["اهرب! أو على الأقل أغلق النوافذ.", "للموتى آراء وأصواتهم عالية."]
+    ,
+      "empty": ["لا شيء هنا سوى الغبار وأنا. حتى الأشباح أخذت إجازة.", "اختفت البيانات. أتهم الأرواح المشاغبة."],
+      "error": ["عفوًا، فزع الاتصال وهرب. حاول مرة أخرى؟", "البيانات تجاهلتنا. وقاحة! لنعد المحاولة."]
+    }
+  }
+}

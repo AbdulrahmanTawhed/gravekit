@@ -10,22 +10,22 @@ Each top-level task can be run and tested on its own. Property-based tests (fast
 
 ## Tasks
 
-- [ ] 1. Scaffold `/skeleton` and the Adapter contract
-  - [ ] 1.1 Create the Vite + React + TypeScript project in `/skeleton`
+- [x] 1. Scaffold `/skeleton` and the Adapter contract
+  - [x] 1.1 Create the Vite + React + TypeScript project in `/skeleton`
     - Enable `strict` in `tsconfig.json`.
     - Add Vitest (jsdom environment), fast-check and Testing Library.
     - Add the `test` script as a single run (`vitest --run`) that exits with a pass/fail code.
     - Add `.gitignore` entries and an `.env.example` with no secrets. Create empty `/apps` and `/docs` folders with placeholder files.
     - _Requirements: 10.1, 10.5, 10.6, 8.1, 9.7_
 
-  - [ ] 1.2 Implement the Adapter types and shared helpers
+  - [x] 1.2 Implement the Adapter types and shared helpers
     - Create `src/adapter/types.ts` with `Severity`, `ValueRange`, `Reading` and `Adapter`.
     - Add `severityRank` and `buildOrderedThresholds(breakpoints)`.
     - Create `src/testing/adapterContract.ts` with `runAdapterContractProperties(adapter, arbRaw)`. It registers the range property and the monotonic property with `numRuns >= 100`.
     - Create a fixture Adapter in `src/sample/sampleAdapter.ts`. It uses a local static payload, needs no network, and omits records whose value is missing or not finite.
     - _Requirements: 1.1, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 8.8_
 
-  - [ ] 1.3 Write property tests for the Adapter contract against the fixture Adapter
+  - [x] 1.3 Write property tests for the Adapter contract against the fixture Adapter
     - **Property 1: Normalized readings stay within range**
     - **Property 2: Invalid numeric records are omitted**
     - **Property 3: Haunt rules always return a valid Severity**
@@ -33,28 +33,28 @@ Each top-level task can be run and tested on its own. Property-based tests (fast
     - Use `runAdapterContractProperties` for Properties 1 and 4, and add dedicated tests for Properties 2 and 3.
     - **Validates: Requirements 1.4, 1.5, 1.6, 1.7, 8.2, 8.3, 8.7**
 
-- [ ] 2. Build the vertical slice: Narrator, Theme and a minimal Dashboard
-  - [ ] 2.1 Implement the Narrator
+- [x] 2. Build the vertical slice: Narrator, Theme and a minimal Dashboard
+  - [x] 2.1 Implement the Narrator
     - Create `src/narration/narrator.ts` with `validateNarrationPack`, `pickLine`, `printNarrationPack` and `parseNarrationPack`. `NarrationPackError` names the offending locale and list.
     - `pickLine` is deterministic (`seed mod length`).
     - Add the sample pack `src/sample/samplePack.json` with `en` and `ar` lines for all five Severities plus `empty` and `error`, with some humor in the empty and error lines.
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7_
 
-  - [ ] 2.2 Write property tests for the Narrator
+  - [x] 2.2 Write property tests for the Narrator
     - **Property 5: Narration pack validation is precise**
     - **Property 6: Picked lines belong to the requested list**
     - **Property 7: Line selection is deterministic**
     - **Property 8: Narration pack print/parse round trip**
     - **Validates: Requirements 3.1, 3.2, 3.3, 3.5, 3.6, 3.8, 8.4, 8.5, 8.7**
 
-  - [ ] 2.3 Implement the Theme package
+  - [x] 2.3 Implement the Theme package
     - Create `src/theme/` with the `Theme` type, `themeToCssVars`, `useReducedMotion`, and `FogEffect`, `FlickerEffect` and `ScanlinesEffect`.
     - The effects are CSS-driven, can be toggled independently, and render static when reduced motion is active.
     - Add a dark `sampleTheme` with these CSS variables: background, foreground, accent, five Severity colors, font family and spacing scale.
     - Use CSS logical properties only for directional styling.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 7.3, 7.4_
 
-  - [ ] 2.4 Implement a minimal Dashboard and a runnable sample entry
+  - [x] 2.4 Implement a minimal Dashboard and a runnable sample entry
     - Create `src/dashboard/Dashboard.tsx`. It takes `adapter`, `theme`, `narrationPack` and `locale`, and calls `fetch` then `normalize`.
     - It shows a loading state with `aria-busy` and a Ghost_Guide line, then a basic list of Readings with Severity text and a Ghost_Guide line.
     - Add `src/main.tsx` and `index.html` that render the Dashboard with the sample Adapter, Theme and pack, so `npm run dev` works.
@@ -66,7 +66,7 @@ Each top-level task can be run and tested on its own. Property-based tests (fast
     - Check that reduced motion renders the static effect classes.
     - _Requirements: 1.2, 2.1, 2.2, 2.3, 2.5, 2.6, 5.1_
 
-- [ ] 3. Checkpoint - Ensure all tests pass
+- [x] 3. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 4. Add the Cache and the loading, error, empty and offline states
