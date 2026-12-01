@@ -250,6 +250,7 @@ export function Dashboard({
             readings={readings}
             getSeverity={getSeverity}
             locale={locale}
+            narrationPack={narrationPack}
             onTileError={onTileError}
           />
         )}

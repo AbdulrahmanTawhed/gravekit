@@ -76,14 +76,28 @@
 
 .hk-view-switch { display: flex; gap: var(--hk-space-2); }
 .hk-button[aria-pressed="true"] { background: rgb(125 255 155 / 0.2); }
-.hk-map { block-size: 24rem; inline-size: 100%; border: 1px solid var(--hk-accent); }
+.hk-map { block-size: 60vh; min-block-size: 420px; inline-size: 100%; border: 1px solid var(--hk-accent); }
 .hk-map-marker { background: transparent; border: 0; }
-.hk-map-marker .hk-marker {
-  display: inline-block;
-  white-space: nowrap;
-  background: var(--hk-bg);
-  padding-block: 0.1rem;
-  padding-inline: 0.4rem;
-  border: 1px solid currentColor;
+.hk-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: var(--hk-accent);
+  color: var(--hk-bg);
+  border: 2px solid var(--hk-fg);
+  font-size: 12px;
+  line-height: 1;
+  box-sizing: border-box;
 }
-.hk-map .leaflet-control-attribution { color: #222; }
+.hk-dot[data-severity="calm"] { background: var(--hk-severity-calm); }
+.hk-dot[data-severity="uneasy"] { background: var(--hk-severity-uneasy); }
+.hk-dot[data-severity="restless"] { background: var(--hk-severity-restless); }
+.hk-dot[data-severity="angry"] { background: var(--hk-severity-angry); }
+.hk-dot[data-severity="wrathful"] { background: var(--hk-severity-wrathful); }
+.hk-map-marker:focus-visible .hk-dot, .hk-map-marker:focus .hk-dot { outline: 3px solid var(--hk-fg); outline-offset: 2px; }
+.hk-popup { display: grid; gap: 0.25rem; min-inline-size: 11rem; color: #111; text-align: start; }
+.hk-popup-severity { text-transform: uppercase; letter-spacing: 0.08em; }
+.hk-popup-line { font-style: italic; }.hk-map .leaflet-control-attribution { color: #222; }
