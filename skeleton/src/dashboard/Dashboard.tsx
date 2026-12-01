@@ -1,6 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import type { Adapter, Reading } from "../adapter/types";
-import type { Locale } from "../i18n/locale";
+import { loadFromCache, saveToCache } from "../cache/cache";
+import { ListView } from "./ListView";
+import type { MapViewProps } from "./MapView";
+import { loadLocale, localeDirection, saveLocale, type Locale } from "../i18n/locale";
+import { t } from "../i18n/strings";
 import { pickLine, type NarrationPack } from "../narration/narrator";
 import {
   FlickerEffect,
@@ -17,44 +21,158 @@ export interface DashboardProps {
   theme: Theme;
   narrationPack: NarrationPack;
   locale: Locale;
+  /** Time between automatic refreshes. Defaults to 5 minutes. */
+  refreshIntervalMs?: number;
+  /**
+   * Loads the lazy Map_View module. Defaults to a dynamic import of "./MapView".
+   * Exists so tests can simulate a failed import.
+   */
+  loadMapModule?: () => Promise<{ MapView: ComponentType<MapViewProps> }>;
 }
+
+const defaultLoadMapModule = () => import("./MapView");
+
+type ViewMode = "list" | "map";
+
+export const DEFAULT_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 
 type DataState =
   | { status: "loading" }
   | { status: "ready"; readings: Reading[] }
+  | { status: "empty" }
+  | { status: "offline"; readings: Reading[]; retrievedAt: string }
   | { status: "error" };
 
-// Temporary inline text. Task 5 moves these into the Strings_Catalog.
-const LOADING_TEXT = "Summoning the spirits...";
-
-export function Dashboard({ adapter, theme, narrationPack, locale }: DashboardProps) {
+export function Dashboard({
+  adapter,
+  theme,
+  narrationPack,
+  locale: initialLocale,
+  refreshIntervalMs = DEFAULT_REFRESH_INTERVAL_MS,
+  loadMapModule = defaultLoadMapModule,
+}: DashboardProps) {
   const [state, setState] = useState<DataState>({ status: "loading" });
+  const [locale, setLocale] = useState<Locale>(() => loadLocale() ?? initialLocale);
+  const requestId = useRef(0);
+  const [view, setView] = useState<ViewMode>("list");
+  const [MapComponent, setMapComponent] = useState<ComponentType<MapViewProps> | null>(null);
+  const [mapUnavailable, setMapUnavailable] = useState(false);
+  const getSeverity = useCallback((value: number) => adapter.hauntRules(value), [adapter]);
 
-  useEffect(() => {
-    let cancelled = false;
+  const showList = () => setView("list");
+
+  const showMap = async () => {
+    if (MapComponent) {
+      setMapUnavailable(false);
+      setView("map");
+      return;
+    }
+    try {
+      // First switch to the Map_View: only now is the map code downloaded.
+      const mod = await loadMapModule();
+      setMapComponent(() => mod.MapView);
+      setMapUnavailable(false);
+      setView("map");
+    } catch (error) {
+      console.error(error);
+      setMapUnavailable(true);
+      setView("list");
+    }
+  };
+
+  const onTileError = useCallback(() => {
+    setMapUnavailable(true);
+    setView("list");
+  }, []);
+
+  const switchLocale = () => {
+    const next: Locale = locale === "en" ? "ar" : "en";
+    setLocale(next);
+    saveLocale(next);
+  };
+
+  const showCachedOr = useCallback(
+    (fallback: DataState): DataState => {
+      const cached = loadFromCache(adapter.sourceName);
+      return cached
+        ? { status: "offline", readings: cached.readings, retrievedAt: cached.retrievedAt }
+        : fallback;
+    },
+    [adapter],
+  );
+
+  const load = useCallback(async () => {
+    const id = ++requestId.current;
     setState({ status: "loading" });
-    (async () => {
-      try {
-        const raw = await adapter.fetch();
-        const readings = adapter.normalize(raw);
-        if (!cancelled) setState({ status: "ready", readings });
-      } catch (error) {
-        console.error(error);
-        if (!cancelled) setState({ status: "error" });
-      }
-    })();
+    try {
+      const raw = await adapter.fetch();
+      const readings = adapter.normalize(raw);
+      if (id !== requestId.current) return;
+      saveToCache(adapter.sourceName, { readings, retrievedAt: new Date().toISOString() });
+      setState(readings.length > 0 ? { status: "ready", readings } : { status: "empty" });
+    } catch (error) {
+      // Developer diagnosis only. End users see the offline or error state.
+      console.error(error);
+      if (id !== requestId.current) return;
+      setState(showCachedOr({ status: "error" }));
+    }
+  }, [adapter, showCachedOr]);
+
+  // Initial load, and reload when the adapter changes.
+  useEffect(() => {
+    void load();
     return () => {
-      cancelled = true;
+      requestId.current++; // Invalidate in-flight requests on unmount.
     };
-  }, [adapter]);
+  }, [load]);
+
+  // Periodic refresh.
+  useEffect(() => {
+    const timer = setInterval(() => void load(), refreshIntervalMs);
+    return () => clearInterval(timer);
+  }, [load, refreshIntervalMs]);
+
+  // Browser connectivity events share the Offline state with failed fetches.
+  useEffect(() => {
+    const onOffline = () => {
+      requestId.current++; // Drop any in-flight request.
+      setState((current) => {
+        const cached = loadFromCache(adapter.sourceName);
+        if (cached) {
+          return { status: "offline", readings: cached.readings, retrievedAt: cached.retrievedAt };
+        }
+        return current.status === "loading" ? { status: "error" } : current;
+      });
+    };
+    const onOnline = () => void load();
+    window.addEventListener("offline", onOffline);
+    window.addEventListener("online", onOnline);
+    return () => {
+      window.removeEventListener("offline", onOffline);
+      window.removeEventListener("online", onOnline);
+    };
+  }, [adapter, load]);
 
   const guide = (key: Parameters<typeof pickLine>[2], seed = 0) =>
     pickLine(narrationPack, locale, key, seed);
+
+  const announcement = {
+    loading: t(locale, "announceLoading"),
+    ready: t(locale, "announceReady"),
+    empty: t(locale, "announceEmpty"),
+    offline: t(locale, "announceOffline"),
+    error: t(locale, "announceError"),
+  }[state.status];
+
+  const readings =
+    state.status === "ready" || state.status === "offline" ? state.readings : null;
 
   return (
     <div
       className="hk-root"
       style={themeToCssVars(theme)}
+      dir={localeDirection(locale)}
+      lang={locale}
       aria-busy={state.status === "loading"}
     >
       {theme.effects.fog && <FogEffect />}
@@ -62,34 +180,80 @@ export function Dashboard({ adapter, theme, narrationPack, locale }: DashboardPr
       {theme.effects.scanlines && <ScanlinesEffect />}
       <main className="hk-main">
         <h1 className="hk-title">{adapter.sourceName}</h1>
+        <div className="hk-controls">
+          <button type="button" className="hk-button" onClick={() => void load()}>
+            {t(locale, "refresh")}
+          </button>
+          <div className="hk-view-switch" role="group" aria-label={t(locale, "viewSwitch")}>
+            <button
+              type="button"
+              className="hk-button"
+              aria-pressed={view === "list"}
+              onClick={showList}
+            >
+              {t(locale, "viewList")}
+            </button>
+            <button
+              type="button"
+              className="hk-button"
+              aria-pressed={view === "map"}
+              onClick={() => void showMap()}
+            >
+              {t(locale, "viewMap")}
+            </button>
+          </div>
+          <button
+            type="button"
+            className="hk-button"
+            lang={locale === "en" ? "ar" : "en"}
+            onClick={switchLocale}
+          >
+            {t(locale, "localeSwitch")}
+          </button>
+        </div>
+        <div className="hk-live" role="status" aria-live="polite">
+          {announcement}
+        </div>
         {state.status === "loading" && (
           <p className="hk-guide">
-            {LOADING_TEXT} {guide("calm")}
+            {t(locale, "loading")} {guide("calm")}
           </p>
         )}
-        {state.status === "error" && <p className="hk-guide">{guide("error")}</p>}
-        {state.status === "ready" && state.readings.length === 0 && (
-          <p className="hk-guide">{guide("empty")}</p>
+        {state.status === "error" && (
+          <div className="hk-state">
+            <p className="hk-guide">{guide("error")}</p>
+            <button type="button" className="hk-button" onClick={() => void load()}>
+              {t(locale, "retry")}
+            </button>
+          </div>
         )}
-        {state.status === "ready" && state.readings.length > 0 && (
-          <ul className="hk-list">
-            {state.readings.map((reading, index) => {
-              const severity = adapter.hauntRules(reading.value);
-              return (
-                <li key={reading.id} className="hk-item" data-severity={severity}>
-                  <strong>{reading.label}</strong>
-                  <span>
-                    {reading.value} {reading.unit}
-                  </span>
-                  <span className="hk-severity">{severity}</span>
-                  <em className="hk-guide">{guide(severity, index)}</em>
-                </li>
-              );
-            })}
-          </ul>
+        {state.status === "empty" && <p className="hk-guide">{guide("empty")}</p>}
+        {state.status === "offline" && (
+          <p className="hk-notice">
+            {t(locale, "offlineNotice")}{" "}
+            <time dateTime={state.retrievedAt}>
+              {new Date(state.retrievedAt).toLocaleString(locale)}
+            </time>
+          </p>
+        )}
+        {mapUnavailable && <p className="hk-notice hk-guide">{t(locale, "mapUnavailable")}</p>}
+        {readings && view === "list" && (
+          <ListView
+            readings={readings}
+            getSeverity={getSeverity}
+            narrationPack={narrationPack}
+            locale={locale}
+          />
+        )}
+        {readings && view === "map" && MapComponent && (
+          <MapComponent
+            readings={readings}
+            getSeverity={getSeverity}
+            locale={locale}
+            onTileError={onTileError}
+          />
         )}
       </main>
     </div>
   );
 }
-

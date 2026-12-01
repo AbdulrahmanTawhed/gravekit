@@ -69,27 +69,27 @@ Each top-level task can be run and tested on its own. Property-based tests (fast
 - [x] 3. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Add the Cache and the loading, error, empty and offline states
-  - [ ] 4.1 Implement the Cache module
+- [x] 4. Add the Cache and the loading, error, empty and offline states
+  - [x] 4.1 Implement the Cache module
     - Create `src/cache/cache.ts` with `cacheKey`, `saveToCache` and `loadFromCache`.
     - `loadFromCache` returns `null` and removes the entry when the stored data is corrupt JSON or the wrong shape.
     - `saveToCache` swallows quota errors.
     - _Requirements: 5.2, 5.8, 5.9_
 
-  - [ ] 4.2 Write property tests for the Cache
+  - [x] 4.2 Write property tests for the Cache
     - **Property 15: Cache save/load round trip**
     - **Property 16: Corrupt cache entries are discarded, never thrown**
     - Generate Readings with and without a coordinate, unicode labels and extreme finite numbers.
     - **Validates: Requirements 5.8, 5.9, 8.6, 8.7**
 
-  - [ ] 4.3 Extend the Dashboard into the full data state machine
+  - [x] 4.3 Extend the Dashboard into the full data state machine
     - Add the Loading, Ready, Empty, Offline and Error states from the design.
     - On success, save the Readings to the Cache. On failure, or when `normalize` throws, show cached Readings with an offline notice and the cache timestamp, or show the error state with a humorous line and a retry control.
     - Show a humorous empty state.
     - Add the refresh control, the retry control, the `refreshIntervalMs` timer (default 5 minutes), the `offline` and `online` event handling, and an `aria-live` announcement region.
     - _Requirements: 4.5, 4.6, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.10_
 
-  - [ ] 4.4 Write property tests for the Dashboard cache behavior
+  - [x] 4.4 Write property tests for the Dashboard cache behavior
     - **Property 13: Successful fetch is retrievable from the cache**
     - **Property 14: Cached readings and timestamp surface on fetch failure**
     - **Validates: Requirements 5.2, 5.3, 5.7, 8.7**
@@ -98,17 +98,17 @@ Each top-level task can be run and tested on its own. Property-based tests (fast
     - Cover the error state with retry, the empty state, the `aria-live` announcements and the refresh interval with fake timers.
     - _Requirements: 4.5, 4.6, 5.4, 5.5, 5.6, 5.10_
 
-- [ ] 5. Add English and Arabic (RTL) strings
-  - [ ] 5.1 Implement the Strings_Catalog and `t()`
+- [x] 5. Add English and Arabic (RTL) strings
+  - [x] 5.1 Implement the Strings_Catalog and `t()`
     - Create `src/i18n/` with the `en` and `ar` catalogs, the `Locale` and `StringKey` types, and `t(locale, key)` with fallback to `en`.
     - Cover every UI string the Dashboard uses: refresh, retry, offline notice, view switch, locale switch, loading, map unavailable and Severity names.
     - _Requirements: 6.1, 6.6_
 
-  - [ ] 5.2 Write the property test for the English fallback
+  - [x] 5.2 Write the property test for the English fallback
     - **Property 17: Missing locale keys fall back to English**
     - **Validates: Requirements 6.6, 8.7**
 
-  - [ ] 5.3 Wire locale handling into the Dashboard
+  - [x] 5.3 Wire locale handling into the Dashboard
     - Set `dir` and `lang` on the root (`rtl` and `ar` for Arabic, `ltr` and `en` for English).
     - Add the Locale switch control, which changes the Locale without a page reload.
     - Persist the choice to `localStorage` and read it on the next load.
@@ -116,7 +116,7 @@ Each top-level task can be run and tested on its own. Property-based tests (fast
     - Mirror the controls through logical CSS properties.
     - _Requirements: 6.2, 6.3, 6.4, 6.5, 6.8_
 
-  - [ ] 5.4 Write the catalog key-parity test
+  - [x] 5.4 Write the catalog key-parity test
     - Assert that the `en` and `ar` key sets are identical, and that no value in either catalog is empty.
     - _Requirements: 6.1, 6.7_
 
@@ -124,19 +124,19 @@ Each top-level task can be run and tested on its own. Property-based tests (fast
     - Check the `dir` and `lang` values for both locales, that the switch needs no reload, and that the chosen Locale is stored and restored.
     - _Requirements: 6.2, 6.3, 6.4, 6.5_
 
-- [ ] 6. Build the List_View, Ghost_Markers and accessibility
-  - [ ] 6.1 Implement `GhostMarker` and `ListView`
+- [x] 6. Build the List_View, Ghost_Markers and accessibility
+  - [x] 6.1 Implement `GhostMarker` and `ListView`
     - Create `GhostMarker` with a distinct text label and shape glyph per Severity (for example `●`, `◐`, `◑`, `▲`, `✴`) and a text alternative.
     - Create `ListView`, which shows the label, value, unit, Severity name and Ghost_Guide line for each Reading.
     - Replace the Dashboard's basic list with `ListView`.
     - _Requirements: 4.2, 4.7, 7.2_
 
-  - [ ] 6.2 Write property tests for the List_View and Ghost_Marker
+  - [x] 6.2 Write property tests for the List_View and Ghost_Marker
     - **Property 9: List_View shows every Reading's fields**
     - **Property 11: Severity is always distinguishable by text and shape**
     - **Validates: Requirements 4.2, 4.7, 8.7**
 
-  - [ ] 6.3 Add responsive layout, focus styles and keyboard order
+  - [x] 6.3 Add responsive layout, focus styles and keyboard order
     - Mobile-first CSS: a single column below 600px and more columns above it.
     - Add a visible focus indicator with a contrast ratio of at least 3:1, a DOM order that matches the visual reading order, and no animated transitions when reduced motion is active.
     - Make every action keyboard operable.
@@ -146,8 +146,8 @@ Each top-level task can be run and tested on its own. Property-based tests (fast
     - Check the focus indicator contrast ratio, the tab order of the controls, and that the reduced-motion preference is applied without a reload.
     - _Requirements: 4.9, 4.10, 7.1, 7.4_
 
-- [ ] 7. Add the lazy-loaded Map_View with fallback
-  - [ ] 7.1 Implement `MapView`
+- [x] 7. Add the lazy-loaded Map_View with fallback
+  - [x] 7.1 Implement `MapView`
     - Create `src/dashboard/MapView.tsx` using Leaflet with the OSM tile URL and the "© OpenStreetMap contributors" attribution.
     - Plot one marker per Reading that has a coordinate, using Ghost_Marker `divIcon`s.
     - Report `tileerror` failures to the parent through a callback.
@@ -155,13 +155,13 @@ Each top-level task can be run and tested on its own. Property-based tests (fast
     - Import the Leaflet CSS only inside this module.
     - _Requirements: 4.3, 4.11, 6.8_
 
-  - [ ] 7.2 Wire the view switch and the failure fallback into the Dashboard
+  - [x] 7.2 Wire the view switch and the failure fallback into the Dashboard
     - Add the List_View/Map_View switch control, with List_View as the default.
     - Run `import("./MapView")` only on the first switch to Map_View, inside a `try/catch`.
     - On an import failure or a tile failure, show the List_View, show a Ghost_Guide "map unavailable" notice, and keep the switch usable so the user can retry.
     - _Requirements: 4.4, 4.12, 4.13, 4.14_
 
-  - [ ] 7.3 Write property tests for the Map_View
+  - [x] 7.3 Write property tests for the Map_View
     - **Property 10: Map markers match coordinate-bearing readings**
     - **Property 12: Map failure always falls back to a usable List_View**
     - Mock Leaflet's DOM-heavy parts where needed.
