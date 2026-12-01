@@ -96,5 +96,6 @@ describe("Map_View", () => {
       ),
       { numRuns: NUM_RUNS },
     );
-  });
+    // 100 full renders take longer than Vitest's default 5s timeout.
+  }, 60_000);
 });

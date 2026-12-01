@@ -1,0 +1,64 @@
+{
+  "locales": {
+    "en": {
+      "calm": [
+        "A tiny shiver. The wraiths are just stretching.",
+        "The ground barely whispered. Go back to your tea."
+      ],
+      "uneasy": [
+        "The floorboards creaked. Probably the wraiths, probably fine.",
+        "Light rumble. Your spoon may have wiggled."
+      ],
+      "restless": [
+        "The wraiths are pacing. Shelves may rattle, so keep the fragile things low.",
+        "A proper shake. Hold your tea and know where the doorway is."
+      ],
+      "angry": [
+        "The wraiths are furious! Drop, cover, hold on if the ground moves.",
+        "This one can damage buildings near the source. Stay clear of heavy shelves."
+      ],
+      "wrathful": [
+        "A great tremor! If you are near it, take cover and follow local emergency advice.",
+        "The wraiths have woken the whole crypt. This is a major quake."
+      ],
+      "empty": [
+        "No tremors reported. Either the earth is calm or the wraiths are napping.",
+        "Nothing shook today. The ghost is suspiciously pleased."
+      ],
+      "error": [
+        "The seismograph tripped over a ghost. Let's try again.",
+        "The signal fell into a crack in the earth. Retry?"
+      ]
+    },
+    "ar": {
+      "calm": [
+        "رعشة صغيرة. الأشباح تتمطّى فقط.",
+        "الأرض همست بالكاد. عُد إلى شايك."
+      ],
+      "uneasy": [
+        "صرّت ألواح الأرضية. غالبًا الأشباح، وغالبًا لا بأس.",
+        "هزة خفيفة. ربما تحرّكت ملعقتك قليلًا."
+      ],
+      "restless": [
+        "الأشباح تتمشّى بقلق. قد تهتز الرفوف، فأنزل الأشياء الهشة.",
+        "هزة حقيقية. أمسك كوبك وانتبه لأقرب باب."
+      ],
+      "angry": [
+        "الأشباح غاضبة! اخفض رأسك واحتمِ وتمسّك إذا تحركت الأرض.",
+        "هذه الهزة قد تُلحق ضررًا بالمباني قرب مركزها. ابتعد عن الرفوف الثقيلة."
+      ],
+      "wrathful": [
+        "هزة عظيمة! إن كنت قريبًا منها فاحتمِ واتّبع إرشادات الطوارئ المحلية.",
+        "أيقظت الأشباح القبو كله. هذا زلزال كبير."
+      ],
+      "empty": [
+        "لا هزات مسجّلة. إما أن الأرض هادئة أو أن الأشباح نائمة.",
+        "لم يهتز شيء اليوم. والشبح راضٍ بشكل مريب."
+      ],
+      "error": [
+        "تعثّر جهاز الزلازل بشبح. لنحاول مرة أخرى.",
+        "سقطت الإشارة في شق بالأرض. نعيد المحاولة؟"
+      ]
+    }
+  }
+}
