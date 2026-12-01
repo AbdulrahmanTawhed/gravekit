@@ -2,11 +2,11 @@
 
 ## Introduction
 
-HauntKit is a React + Vite + TypeScript (strict) skeleton, located in `/skeleton`, for haunted open-data dashboards. Every app built on it consists of exactly three parts: one Adapter, one Theme and one Narration_Pack (JSON). The Skeleton provides the Adapter interface, a Theme package (CSS variables and three effects), a Narration_Pack picker, a Dashboard shell, loading/error/offline-cached states, English and Arabic (RTL) UI strings, and a README that explains how to build a new app in three files. The first target apps are GhostGrid (Open-Meteo air quality, including Cairo and Mansoura) and Tremor Wraiths (USGS earthquakes), located in `/apps/ghostgrid` and `/apps/tremor-wraiths`. Documentation lives in `/docs`. The Skeleton uses keyless open data only, calls no paid runtime APIs, and contains no secrets.
+GraveKit is a React + Vite + TypeScript (strict) skeleton, located in `/skeleton`, for haunted open-data dashboards. Every app built on it consists of exactly three parts: one Adapter, one Theme and one Narration_Pack (JSON). The Skeleton provides the Adapter interface, a Theme package (CSS variables and three effects), a Narration_Pack picker, a Dashboard shell, loading/error/offline-cached states, English and Arabic (RTL) UI strings, and a README that explains how to build a new app in three files. The first target apps are GhostGrid (Open-Meteo air quality, including Cairo and Mansoura) and Tremor Wraiths (USGS earthquakes), located in `/apps/ghostgrid` and `/apps/tremor-wraiths`. Documentation lives in `/docs`. The Skeleton uses keyless open data only, calls no paid runtime APIs, and contains no secrets.
 
 ## Glossary
 
-- **Skeleton**: The shared HauntKit code in `/skeleton`.
+- **Skeleton**: The shared GraveKit code in `/skeleton`.
 - **App**: A deployable dashboard built from one Adapter, one Theme and one Narration_Pack, located under `/apps`.
 - **Adapter**: A module implementing the Adapter interface (`fetch`, `normalize`, `hauntRules`) for one open-data source.
 - **Adapter_Interface**: The TypeScript interface that every Adapter implements.

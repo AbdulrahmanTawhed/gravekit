@@ -14,7 +14,7 @@ inclusion: always
 - Keyless data sources only.
 
 ## Folder layout
-- `/skeleton`: shared HauntKit code
+- `/skeleton`: shared GraveKit code
 - `/apps/ghostgrid`: GhostGrid app
 - `/apps/tremor-wraiths`: Tremor Wraiths app
 - `/docs`: documentation

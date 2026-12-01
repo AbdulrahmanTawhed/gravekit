@@ -1,1 +1,1 @@
-Apps built from the HauntKit skeleton live here (ghostgrid, tremor-wraiths).
+Apps built from the GraveKit skeleton live here (ghostgrid, tremor-wraiths).

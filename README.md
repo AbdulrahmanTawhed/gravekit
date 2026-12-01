@@ -1,4 +1,4 @@
-# HauntKit
+# GraveKit
 
 A haunted-dashboard skeleton for open-data dashboards (Kiroween 2026). React + Vite + TypeScript, English and Arabic (RTL), keyless open data only.
 
@@ -6,7 +6,7 @@ Every app is built from three things: one data adapter, one theme, one narration
 
 ## Layout
 
-- [`skeleton/`](skeleton/README.md): shared HauntKit code and how to build a new app.
+- [`skeleton/`](skeleton/README.md): shared GraveKit code and how to build a new app.
 - `apps/ghostgrid`: **GhostGrid**, air quality from Open-Meteo (Cairo, Mansoura and more).
 - `apps/tremor-wraiths`: **Tremor Wraiths**, earthquakes from USGS.
 - [`docs/`](docs/architecture.md): documentation.

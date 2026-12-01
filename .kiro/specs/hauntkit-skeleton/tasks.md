@@ -1,4 +1,4 @@
-# Implementation Plan: HauntKit Skeleton
+# Implementation Plan: GraveKit Skeleton
 
 ## Overview
 

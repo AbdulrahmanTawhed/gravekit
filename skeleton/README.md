@@ -1,4 +1,4 @@
-# HauntKit skeleton
+# GraveKit skeleton
 
 Shared React + Vite + TypeScript code for haunted open-data dashboards.
 An app is exactly three files: an **Adapter**, a **Theme** and a **Narration_Pack** (JSON).

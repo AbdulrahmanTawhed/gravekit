@@ -2,7 +2,7 @@
 
 ## Overview
 
-HauntKit is a monorepo-style skeleton that lets a developer ship a new haunted open-data dashboard by writing exactly three files: an **Adapter**, a **Theme**, and a **Narration_Pack** (JSON). The Skeleton (`/skeleton`) owns everything else: the Adapter contract, a reusable Theme package with CSS variables and three CSS-driven effects (Fog, Flicker, Scanlines), a Narrator that deterministically picks lines from a Narration_Pack, a Dashboard shell with List_View and Map_View, loading/error/empty/offline-cached state handling with a `localStorage` Cache, English/Arabic (RTL) strings, and accessibility/reduced-motion support throughout.
+GraveKit is a monorepo-style skeleton that lets a developer ship a new haunted open-data dashboard by writing exactly three files: an **Adapter**, a **Theme**, and a **Narration_Pack** (JSON). The Skeleton (`/skeleton`) owns everything else: the Adapter contract, a reusable Theme package with CSS variables and three CSS-driven effects (Fog, Flicker, Scanlines), a Narrator that deterministically picks lines from a Narration_Pack, a Dashboard shell with List_View and Map_View, loading/error/empty/offline-cached state handling with a `localStorage` Cache, English/Arabic (RTL) strings, and accessibility/reduced-motion support throughout.
 
 Two reference apps prove the contract: **GhostGrid** (`/apps/ghostgrid`, Open-Meteo air quality for a configurable city list including Cairo and Mansoura) and **Tremor Wraiths** (`/apps/tremor-wraiths`, USGS earthquakes). Both are static Vite builds deployable to Vercel or Netlify, with no secrets and no paid/keyed APIs.
 

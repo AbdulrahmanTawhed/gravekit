@@ -4,7 +4,7 @@ inclusion: always
 
 # Product
 
-HauntKit is a React + Vite + TypeScript skeleton for haunted open-data dashboards.
+GraveKit is a React + Vite + TypeScript skeleton for haunted open-data dashboards.
 
 ## Core rule
 Every app is built from exactly three things:
