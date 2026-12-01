@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "scaffold-new-app",
+      "description": "When a new app folder appears under apps/, scaffold adapter.ts, theme.css, narration.json and main.tsx from the skeleton.",
+      "trigger": "PostFileCreate",
+      "matcher": "(apps/[^/]*/[^/]*$|apps/[^/]*/.*[^/]*$)",
+      "action": {
+        "type": "agent",
+        "prompt": "A file was just created under apps/. Work out the app folder: apps/<app-name>/ (first path segment after apps/). Guard first: if apps/<app-name>/ already contains ANY of adapter.ts, theme.css, narration.json or main.tsx, or if the created file is one of those four, or if the created file is apps/README.md, do nothing and stop silently. Otherwise treat <app-name> as a brand-new app and scaffold these four files inside apps/<app-name>/, creating nothing else and modifying no existing file. Follow the steering files (.kiro/steering/product.md, tech.md, design.md): every app is exactly one adapter, one theme, one narration pack; React + Vite + TypeScript strict; keyless open data only; no secrets in code (use env vars); English and Arabic with RTL via logical CSS properties; dark CRT/gothic high-contrast look; respect prefers-reduced-motion; friendly ghost guide with light humor.\n\nBefore writing, read skeleton/src/adapter/types.ts, skeleton/src/theme/theme.ts and theme.css, skeleton/src/narration/narrator.ts, skeleton/src/sample/sampleAdapter.ts, skeleton/src/sample/samplePack.json and skeleton/src/main.tsx so the files match the real interfaces.\n\n1. adapter.ts: export a const adapter that implements the `Adapter` interface from the skeleton (import type from the skeleton's adapter/types via a relative path such as ../../skeleton/src/adapter/types). Provide sourceName, valueRange, fetch() (keyless open-data endpoint placeholder, clearly marked TODO, no API key), normalize(raw) returning Reading[], and hauntRules built with buildOrderedThresholds using four ascending placeholder breakpoints. Strict-mode safe, no `any`.\n2. theme.css: define the CSS variables the skeleton theme requires (take the exact names from REQUIRED_THEME_VARIABLES / themeToCssVars in skeleton/src/theme/theme.ts and the values from sampleTheme) under :root, dark high-contrast CRT/gothic palette, with a comment saying to customize. Logical properties only.\n3. narration.json: a narration pack of shape { \"locales\": { \"en\": {...}, \"ar\": {...} } } with at least two lines for each of the five severities (calm, uneasy, restless, angry, wrathful) in BOTH English and Arabic, plus the `empty` and `error` lists that validateNarrationPack requires, with a little ghost humor. Write the file as UTF-8 (no BOM) and make sure the Arabic text is stored correctly, not mojibake.\n4. main.tsx: minimal entry that mounts the skeleton Dashboard (StrictMode + createRoot on #root) with this folder's adapter, a theme object, and the narration pack validated by validateNarrationPack, locale \"en\". Import the theme CSS (./theme.css). Build the Theme object for the Dashboard from the same values as theme.css (follow how sampleTheme is defined).\n\nWhen done, list the four created files in one short line and mention anything the user must fill in (endpoint, breakpoints). Do not run the app."
+      },
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "skeleton-test-guard",
+      "description": "When a file in skeleton/src is saved, run the skeleton tests and, on failure, explain and propose a fix.",
+      "trigger": "PostFileSave",
+      "matcher": "skeleton/src/.*[^/]*$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file under skeleton/src was just saved. Run the skeleton tests with the shell command `npm test` using cwd set to the skeleton folder (equivalent to `cd skeleton && npm test`). If all tests pass, reply with a single short line saying so. If any test fails: (1) explain the failure briefly in 2-4 sentences, naming the failing test(s) and the likely cause, and (2) propose a concrete fix as a small diff or description. Do NOT apply the fix or edit any files; wait for the user to approve it."
+      },
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "locales": {
+    "en": {
+      "calm": [
+        "IT'S ALIVE... and breathing easy. The air is clean.",
+        "The lab is quiet. Even the lightning rod is bored."
+      ],
+      "uneasy": [
+        "A faint crackle in the air. Nothing a window can't fix.",
+        "The monster sniffed the breeze and frowned."
+      ],
+      "restless": [
+        "The bolts are humming. Sensitive lungs, take it easy today.",
+        "Smells like a mad scientist's experiment. Go easy outside."
+      ],
+      "angry": [
+        "The air is angry! Limit your time outdoors.",
+        "Even the monster is coughing. Mask up or stay in."
+      ],
+      "wrathful": [
+        "RUN to the lab! Stay indoors and seal the windows.",
+        "The air has gone full Frankenstein. Do not breathe it for fun."
+      ],
+      "empty": [
+        "No city answered. The lab assistant is out getting parts.",
+        "The grid is empty. Igor says he did not touch anything."
+      ],
+      "error": [
+        "The lightning missed the wire. Let's try again.",
+        "The signal got lost in the swamp. Retry?"
+      ]
+    },
+    "ar": {
+      "calm": [
+        "إنها حيّة... وتتنفس بسهولة. الهواء نظيف.",
+        "المختبر هادئ. حتى مانعة الصواعق أصابها الملل."
+      ],
+      "uneasy": [
+        "طقطقة خفيفة في الهواء. ربما تكفي نافذة مفتوحة.",
+        "شمّ الوحش النسيم وعبس."
+      ],
+      "restless": [
+        "المسامير تئنّ. أصحاب الرئات الحساسة، خذوا الأمر بهدوء اليوم.",
+        "الرائحة تشبه تجربة عالِم مجنون. خفّفوا الخروج."
+      ],
+      "angry": [
+        "الهواء غاضب! قلّلوا الوقت في الخارج.",
+        "حتى الوحش يسعل. ضع الكمامة أو ابقَ في الداخل."
+      ],
+      "wrathful": [
+        "اهرب إلى المختبر! ابقَ في الداخل وأغلق النوافذ.",
+        "الهواء صار فرانكنشتاين كاملًا. لا تتنفسه للتسلية."
+      ],
+      "empty": [
+        "لم تجبنا أي مدينة. مساعد المختبر خرج لشراء قطع غيار.",
+        "الشبكة فارغة. إيغور يقسم أنه لم يلمس شيئًا."
+      ],
+      "error": [
+        "أخطأت الصاعقة السلك. لنحاول مرة أخرى.",
+        "ضاعت الإشارة في المستنقع. أعد المحاولة؟"
+      ]
+    }
+  }
+}
