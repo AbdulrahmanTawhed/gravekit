@@ -121,7 +121,7 @@ export function MapView({ readings, getSeverity, locale, narrationPack, onTileEr
         alt: reading.label,
       }).addTo(group);
       marker.bindPopup(
-        L.popup({ offset: [0, -8] }).setContent(popupContent(reading, severity, locale, line)),
+        L.popup({ offset: [0, -8], className: "hk-leaflet-popup" }).setContent(popupContent(reading, severity, locale, line)),
       );
       // Hover opens the popup; click and Enter open it too. The default click toggle is removed
       // so a click after a hover does not close it again.

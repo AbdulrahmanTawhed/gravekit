@@ -17,6 +17,7 @@ export function App() {
       narrationPack={pack}
       locale="en"
       tagline={{ en: "The ground is restless. See who is stirring below.", ar: "الأرض مضطربة. اكتشف من يتحرك في الأعماق." }}
+      dataSource={{ name: "USGS Earthquake Hazards Program", url: "https://earthquake.usgs.gov/" }}
       refreshIntervalMs={refreshIntervalMs}
     />
   );

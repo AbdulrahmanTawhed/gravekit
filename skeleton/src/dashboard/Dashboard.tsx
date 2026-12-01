@@ -16,6 +16,11 @@ import {
 } from "../theme";
 import "./dashboard.css";
 
+export interface DataSource {
+  name: string;
+  url: string;
+}
+
 export interface DashboardProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   adapter: Adapter<any>;
@@ -24,6 +29,10 @@ export interface DashboardProps {
   locale: Locale;
   /** Optional one-line tagline shown under the title, per locale. Falls back to English. */
   tagline?: Partial<Record<Locale, string>>;
+  /** Optional data provider. Shown as a link in the status line and footer. Defaults to the adapter's sourceName. */
+  dataSource?: DataSource;
+  /** Optional extra footer attribution, per locale (e.g. a license credit). */
+  attribution?: { text: Partial<Record<Locale, string>>; url?: string };
   /** Optional GitHub repository URL. Shown as a footer link when given. */
   githubUrl?: string;
   /** Time between automatic refreshes. Defaults to 5 minutes. */
@@ -67,6 +76,8 @@ export function Dashboard({
   locale: initialLocale,
   tagline,
   githubUrl,
+  dataSource,
+  attribution,
   refreshIntervalMs = DEFAULT_REFRESH_INTERVAL_MS,
   loadMapModule = defaultLoadMapModule,
 }: DashboardProps) {
@@ -189,6 +200,15 @@ export function Dashboard({
   const readings =
     state.status === "ready" || state.status === "offline" ? state.readings : null;
 
+  const sourceLabel = dataSource ? (
+    <a href={dataSource.url} target="_blank" rel="noopener noreferrer">
+      <bdi dir="ltr">{dataSource.name}</bdi>
+    </a>
+  ) : (
+    <bdi dir="ltr">{adapter.sourceName}</bdi>
+  );
+  const attributionText = attribution && (attribution.text[locale] ?? attribution.text.en);
+
   const statusTime = state.status === "offline" ? state.retrievedAt : updatedAt;
   return (
     <div
@@ -225,7 +245,7 @@ export function Dashboard({
             {(state.status === "ready" || state.status === "empty") && (
               <span className="hk-status-live">
                 <span className="hk-pulse" aria-hidden="true" />
-                {t(locale, "liveDataFrom")} <bdi dir="ltr">{adapter.sourceName}</bdi>
+                {t(locale, "liveDataFrom")} {sourceLabel}
               </span>
             )}
           </p>
@@ -323,8 +343,19 @@ export function Dashboard({
       </main>
       <footer className="hk-footer">
         <p>
-          {t(locale, "footerSource")}: <bdi dir="ltr">{adapter.sourceName}</bdi>
+          {t(locale, "footerSource")}: {sourceLabel}
         </p>
+        {attributionText && (
+          <p>
+            {attribution?.url ? (
+              <a href={attribution.url} target="_blank" rel="noopener noreferrer">
+                {attributionText}
+              </a>
+            ) : (
+              attributionText
+            )}
+          </p>
+        )}
         <p>{t(locale, "footerDisclaimer")}</p>
         <p className="hk-footer-links">
           {githubUrl && (
