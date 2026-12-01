@@ -17,9 +17,13 @@ export function ListView({ readings, getSeverity, narrationPack, locale }: ListV
         const severity = getSeverity(reading.value);
         return (
           <li key={reading.id} className="hk-item" data-severity={severity}>
-            <strong className="hk-label">{reading.label}</strong>
+            <strong className="hk-label">
+              <bdi dir="ltr">{reading.label}</bdi>
+            </strong>
             <span className="hk-value">
-              {reading.value} {reading.unit}
+              <bdi dir="ltr">
+                {reading.value} {reading.unit}
+              </bdi>
             </span>
             <GhostMarker severity={severity} locale={locale} />
             <em className="hk-guide">{pickLine(narrationPack, locale, severity, index)}</em>

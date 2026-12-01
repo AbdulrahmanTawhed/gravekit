@@ -21,10 +21,10 @@ export interface MapViewProps {
 }
 
 /** Ghost_Marker icon: shape glyph plus text label, independent of color. */
-function ghostIcon(severity: Severity, locale: Locale): L.DivIcon {
+function ghostIcon(severity: Severity, locale: Locale, offsetY = 0): L.DivIcon {
   // Only constant glyphs and catalog strings go into the HTML. Reading data never does.
   const html =
-    `<span class="hk-marker" data-severity="${severity}">` +
+    `<span class="hk-marker" data-severity="${severity}" style="display:inline-block;transform:translateY(${offsetY}px)">` +
     `<span class="hk-marker-glyph" aria-hidden="true">${SEVERITY_GLYPHS[severity]}</span> ` +
     `<span class="hk-marker-label">${severityName(locale, severity)}</span></span>`;
   return L.divIcon({ className: "hk-map-marker", html, iconSize: undefined });
@@ -71,23 +71,46 @@ export function MapView({ readings, getSeverity, locale, onTileError }: MapViewP
     if (!map || !group) return;
     group.clearLayers();
     const points: L.LatLngTuple[] = [];
+    const placed: { marker: L.Marker; severity: Severity }[] = [];
     for (const reading of readings) {
       if (!reading.coordinate) continue;
       const point: L.LatLngTuple = [reading.coordinate.lat, reading.coordinate.lon];
       points.push(point);
-      L.marker(point, {
-        icon: ghostIcon(getSeverity(reading.value), locale),
+      const severity = getSeverity(reading.value);
+      const marker = L.marker(point, {
+        icon: ghostIcon(severity, locale),
         title: `${reading.label}: ${reading.value} ${reading.unit}`,
         alt: reading.label,
       }).addTo(group);
+      placed.push({ marker, severity });
     }
     if (points.length === 0) return;
     const size = map.getSize();
     if (points.length === 1 || size.x === 0 || size.y === 0) {
       map.setView(points[0], points.length === 1 ? 6 : 3);
     } else {
-      map.fitBounds(L.latLngBounds(points), { padding: [24, 24] });
+      map.fitBounds(L.latLngBounds(points), { padding: [48, 48], maxZoom: 9 });
     }
+    // Stagger markers whose labels would overlap at the current zoom.
+    const spread = () => {
+      const taken: L.Point[] = [];
+      for (const { marker, severity } of placed) {
+        const base = map.latLngToContainerPoint(marker.getLatLng());
+        let offset = 0;
+        while (
+          taken.some((p) => Math.abs(p.x - base.x) < 90 && Math.abs(p.y - (base.y + offset)) < 26)
+        ) {
+          offset += 26;
+        }
+        taken.push(L.point(base.x, base.y + offset));
+        marker.setIcon(ghostIcon(severity, locale, offset));
+      }
+    };
+    spread();
+    map.on("zoomend", spread);
+    return () => {
+      map.off("zoomend", spread);
+    };
   }, [readings, getSeverity, locale]);
 
   return (

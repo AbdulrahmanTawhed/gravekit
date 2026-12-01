@@ -65,7 +65,7 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 export function createAdapter(cities: readonly City[] = DEFAULT_CITIES): Adapter<GhostGridRaw> {
   const list = [...cities];
   return {
-    sourceName: "Open-Meteo Air Quality",
+    sourceName: "GhostGrid",
     valueRange: RANGE,
     async fetch(): Promise<GhostGridRaw> {
       const res = await fetch(buildUrl(list));
