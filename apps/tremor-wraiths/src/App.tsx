@@ -16,6 +16,7 @@ export function App() {
       theme={cryptTheme}
       narrationPack={pack}
       locale="en"
+      tagline={{ en: "The ground is restless. See who is stirring below.", ar: "الأرض مضطربة. اكتشف من يتحرك في الأعماق." }}
       refreshIntervalMs={refreshIntervalMs}
     />
   );

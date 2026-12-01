@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import type { Adapter, Reading } from "../adapter/types";
 import { loadFromCache, saveToCache } from "../cache/cache";
+import { GhostIcon } from "./GhostIcon";
 import { ListView } from "./ListView";
 import type { MapViewProps } from "./MapView";
 import { loadLocale, localeDirection, saveLocale, type Locale } from "../i18n/locale";
@@ -21,6 +22,10 @@ export interface DashboardProps {
   theme: Theme;
   narrationPack: NarrationPack;
   locale: Locale;
+  /** Optional one-line tagline shown under the title, per locale. Falls back to English. */
+  tagline?: Partial<Record<Locale, string>>;
+  /** Optional GitHub repository URL. Shown as a footer link when given. */
+  githubUrl?: string;
   /** Time between automatic refreshes. Defaults to 5 minutes. */
   refreshIntervalMs?: number;
   /**
@@ -43,16 +48,31 @@ type DataState =
   | { status: "offline"; readings: Reading[]; retrievedAt: string }
   | { status: "error" };
 
+const timeCache = new Map<string, string>();
+function formatStatusTime(iso: string, locale: Locale): string {
+  const key = `${locale}|${iso}`;
+  let text = timeCache.get(key);
+  if (text === undefined) {
+    text = new Date(iso).toLocaleString(locale);
+    if (timeCache.size > 50) timeCache.clear();
+    timeCache.set(key, text);
+  }
+  return text;
+}
+
 export function Dashboard({
   adapter,
   theme,
   narrationPack,
   locale: initialLocale,
+  tagline,
+  githubUrl,
   refreshIntervalMs = DEFAULT_REFRESH_INTERVAL_MS,
   loadMapModule = defaultLoadMapModule,
 }: DashboardProps) {
   const [state, setState] = useState<DataState>({ status: "loading" });
   const [locale, setLocale] = useState<Locale>(() => loadLocale() ?? initialLocale);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const requestId = useRef(0);
   const [view, setView] = useState<ViewMode>("list");
   const [MapComponent, setMapComponent] = useState<ComponentType<MapViewProps> | null>(null);
@@ -108,7 +128,9 @@ export function Dashboard({
       const raw = await adapter.fetch();
       const readings = adapter.normalize(raw);
       if (id !== requestId.current) return;
-      saveToCache(adapter.sourceName, { readings, retrievedAt: new Date().toISOString() });
+      const retrievedAt = new Date().toISOString();
+      saveToCache(adapter.sourceName, { readings, retrievedAt });
+      setUpdatedAt(retrievedAt);
       setState(readings.length > 0 ? { status: "ready", readings } : { status: "empty" });
     } catch (error) {
       // Developer diagnosis only. End users see the offline or error state.
@@ -167,6 +189,7 @@ export function Dashboard({
   const readings =
     state.status === "ready" || state.status === "offline" ? state.readings : null;
 
+  const statusTime = state.status === "offline" ? state.retrievedAt : updatedAt;
   return (
     <div
       className="hk-root"
@@ -175,13 +198,40 @@ export function Dashboard({
       lang={locale}
       aria-busy={state.status === "loading"}
     >
+      <div aria-hidden="true" className="hk-ambient">
+        <span className="hk-ambient-fog hk-ambient-fog--a" />
+        <span className="hk-ambient-fog hk-ambient-fog--b" />
+        <span className="hk-ambient-ghost hk-ambient-ghost--a" />
+        <span className="hk-ambient-ghost hk-ambient-ghost--b" />
+        <span className="hk-ambient-ghost hk-ambient-ghost--c" />
+      </div>
       {theme.effects.fog && <FogEffect />}
       {theme.effects.flicker && <FlickerEffect />}
       {theme.effects.scanlines && <ScanlinesEffect />}
       <main className="hk-main">
-        <h1 className="hk-title">{adapter.sourceName}</h1>
+        <header className="hk-hero">
+          <h1 className="hk-title">{adapter.sourceName}</h1>
+          {tagline && (tagline[locale] ?? tagline.en) && (
+            <p className="hk-tagline">{tagline[locale] ?? tagline.en}</p>
+          )}
+          <p className="hk-status">
+            {statusTime && (
+              <span>
+                {t(locale, "lastUpdated")}{" "}
+                <time dateTime={statusTime}>{formatStatusTime(statusTime, locale)}</time>
+              </span>
+            )}
+            {state.status === "loading" && !statusTime && <span>{t(locale, "loading")}</span>}
+            {(state.status === "ready" || state.status === "empty") && (
+              <span className="hk-status-live">
+                <span className="hk-pulse" aria-hidden="true" />
+                {t(locale, "liveDataFrom")} <bdi dir="ltr">{adapter.sourceName}</bdi>
+              </span>
+            )}
+          </p>
+        </header>
         <div className="hk-controls">
-          <button type="button" className="hk-button" onClick={() => void load()}>
+          <button type="button" className="hk-button hk-button--primary" onClick={() => void load()}>
             {t(locale, "refresh")}
           </button>
           <div className="hk-view-switch" role="group" aria-label={t(locale, "viewSwitch")}>
@@ -204,7 +254,7 @@ export function Dashboard({
           </div>
           <button
             type="button"
-            className="hk-button"
+            className="hk-button hk-button--lang"
             lang={locale === "en" ? "ar" : "en"}
             onClick={switchLocale}
           >
@@ -215,14 +265,31 @@ export function Dashboard({
           {announcement}
         </div>
         {state.status === "loading" && (
-          <p className="hk-guide">
-            {t(locale, "loading")} {guide("calm")}
-          </p>
+          <>
+            <p className="hk-guide">
+              {t(locale, "loading")} {guide("calm")}
+            </p>
+            <ul className="hk-list hk-skeleton-list" aria-label={t(locale, "skeletonLabel")}>
+              {[0, 1, 2, 3].map((n) => (
+                <li key={n} className="hk-item hk-skeleton" aria-hidden="true">
+                  <span className="hk-skeleton-icon" />
+                  <span className="hk-skeleton-lines">
+                    <span className="hk-skeleton-line" />
+                    <span className="hk-skeleton-line hk-skeleton-line--big" />
+                    <span className="hk-skeleton-line hk-skeleton-line--short" />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
         {state.status === "error" && (
-          <div className="hk-state">
+          <div className="hk-state hk-error" role="group" aria-label={t(locale, "errorTitle")}>
+            <GhostIcon severity="uneasy" size={96} />
+            <h2 className="hk-error-title">{t(locale, "errorTitle")}</h2>
+            <p>{t(locale, "errorBody")}</p>
             <p className="hk-guide">{guide("error")}</p>
-            <button type="button" className="hk-button" onClick={() => void load()}>
+            <button type="button" className="hk-button hk-button--primary" onClick={() => void load()}>
               {t(locale, "retry")}
             </button>
           </div>
@@ -235,8 +302,7 @@ export function Dashboard({
               {new Date(state.retrievedAt).toLocaleString(locale)}
             </time>
           </p>
-        )}
-        {mapUnavailable && <p className="hk-notice hk-guide">{t(locale, "mapUnavailable")}</p>}
+        )}        {mapUnavailable && <p className="hk-notice hk-guide">{t(locale, "mapUnavailable")}</p>}
         {readings && view === "list" && (
           <ListView
             readings={readings}
@@ -255,6 +321,20 @@ export function Dashboard({
           />
         )}
       </main>
+      <footer className="hk-footer">
+        <p>
+          {t(locale, "footerSource")}: <bdi dir="ltr">{adapter.sourceName}</bdi>
+        </p>
+        <p>{t(locale, "footerDisclaimer")}</p>
+        <p className="hk-footer-links">
+          {githubUrl && (
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+              {t(locale, "footerGithub")}
+            </a>
+          )}
+          <span>{t(locale, "footerBuiltWith")}</span>
+        </p>
+      </footer>
     </div>
   );
 }

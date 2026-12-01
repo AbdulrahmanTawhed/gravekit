@@ -16,6 +16,7 @@ export function App() {
       theme={frankensteinTheme}
       narrationPack={pack}
       locale="en"
+      tagline={{ en: "Breathe easy, or at least know what is lurking in the air.", ar: "تنفّس براحة، أو اعرف على الأقل ما يتربص في الهواء." }}
       refreshIntervalMs={refreshIntervalMs}
     />
   );
